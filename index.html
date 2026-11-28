@@ -954,37 +954,107 @@
   }
 
   /* ================= footer: the trench floor at 10,935 m ================= */
-  /* marine snow settles into a drift you can stir with the pointer; the name rests half-sunk
-     in it; the instruments tick; and a ping sent from here comes back exactly one second late */
+  /* the last chart of the page: an echo sounding of the whole water column, the floor's instruments
+     on their scales, and the name half-sunk in a drift of marine snow you can stir with the pointer */
   footer {
     position: relative; z-index: 2; color: var(--pale-soft); overflow: hidden;
-    padding: 160px var(--gut) 110px;
+    padding: 160px var(--gut) 110px; --lab: var(--lab-d); --ct: #FFA49A;
     background: linear-gradient(180deg, transparent, rgba(2,3,6,.85) 28%, var(--hadal) 60%);
     font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
   }
   .foot__snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .foot__top, .foot__base { position: relative; z-index: 1; }
-  .foot__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px; }
-  .foot__ping { display: grid; gap: 14px; max-width: 30em; }
+  .foot__cap, .foot__grid, .foot__base { position: relative; z-index: 1; }
+
+  /* caption row, read like a chart's title strip */
+  .foot__cap { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--pale-line); letter-spacing: .1em; }
+  .foot__cap b { font-weight: 500; color: var(--ct); }
+  .foot__live { display: inline-flex; align-items: center; gap: 8px; }
+  .foot__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 10px var(--lume); }
+
+  .foot__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px) minmax(0, 1.15fr); gap: 56px; align-items: start; margin-top: 48px; }
+
+  /* the explanation and the button */
+  .foot__ping { display: grid; gap: 16px; align-content: start; }
+  .foot__kick { color: var(--ct); letter-spacing: .12em; }
+  .foot__ping h2 { font-family: var(--display); font-weight: 500; text-transform: none; letter-spacing: -.01em; font-size: clamp(34px, 3.2vw, 48px); line-height: 1; color: var(--pale); }
+  .foot__lede { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 17px; line-height: 1.5; color: var(--pale-soft); max-width: 26em; }
   .foot__sonar {
-    justify-self: start; display: inline-flex; align-items: center; gap: 12px;
+    justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
     padding: 12px 18px 12px 14px; border-radius: 99px; color: var(--pale);
     box-shadow: inset 0 0 0 1px var(--pale-line);
     font: inherit; letter-spacing: .1em; text-transform: uppercase;
     transition: box-shadow .3s, color .3s, opacity .3s;
   }
   .foot__sonar:hover { box-shadow: inset 0 0 0 1px var(--lume); color: var(--lume); }
-  .foot__sonar { min-height: 44px; }
-  .foot__base nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .foot__sonar:disabled { opacity: .55; cursor: progress; }
   .foot__sonar i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 12px var(--lume); }
   .foot__sonar i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--lume); animation: idlePing 2.6s var(--ease) infinite; }
   @keyframes idlePing { from { transform: scale(.6); opacity: .7; } to { transform: scale(2.2); opacity: 0; } }
-  .foot__log { text-transform: none; letter-spacing: .02em; font-size: 12px; line-height: 1.6; min-height: 3.2em; }
+  .foot__log { text-transform: none; letter-spacing: .02em; font-size: 12px; line-height: 1.6; min-height: 4.8em; color: var(--pale-soft); }
   .foot__log b { color: var(--lume); font-weight: 500; }
-  .foot__inst { display: grid; grid-template-columns: auto auto; gap: 6px 22px; font-variant-numeric: tabular-nums; }
-  .foot__inst dt { opacity: .88; }
-  .foot__inst dd { color: var(--pale); text-align: right; }
+  /* the sum, with the live time dropped into it */
+  .foot__sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--ct) 55%, transparent); text-transform: none; letter-spacing: .02em; font-size: 12px; color: var(--pale); font-variant-numeric: tabular-nums; }
+  .foot__sum b { font-weight: 600; color: var(--lab); font-size: 15px; }
+  .foot__res { flex-basis: 100%; padding-top: 8px; border-top: 1px dotted var(--pale-line); }
+  .foot__res b { font-size: 18px; }
+  .foot__sum output { color: var(--lume); font-weight: 600; font-size: 15px; min-width: 3.6em; text-align: right; }
+
+  /* the sounding: a water column to scale, depth on the left, one-way echo time on the right */
+  .snd { --h: 380px; margin: 0; }
+  .snd__heads { display: grid; grid-template-columns: 64px 1fr 64px; margin-bottom: 30px; letter-spacing: .1em; }
+  .snd__heads span:first-child { text-align: right; }
+  .snd__heads span:nth-child(2) { text-align: center; color: var(--pale); }
+  .snd__chart { display: grid; grid-template-columns: 64px 1fr 64px; height: var(--h); }
+  .snd__axis { position: relative; font-variant-numeric: tabular-nums; }
+  .snd__axis span { position: absolute; top: calc(var(--y) * 100%); translate: 0 -50%; white-space: nowrap; }
+  .snd__axis--m span { right: 12px; color: var(--lab); font-weight: 600; }
+  .snd__axis--s span { left: 12px; }
+  .snd__axis span::after { content: ""; position: absolute; top: 50%; width: 8px; border-top: 1px solid currentColor; opacity: .7; }
+  .snd__axis--m span::after { left: calc(100% + 4px); }
+  .snd__axis--s span::after { right: calc(100% + 4px); }
+  .snd__col {
+    position: relative; box-shadow: inset 0 0 0 1px var(--pale-line);
+    background: linear-gradient(180deg, #EEF2F0 0%, #76A8BC 1.83%, #1E4A61 1.83%, #0A192A 9.14%, #060A13 36.58%, #03050A 54.87%, #020306 100%);
+  }
+  .snd__col::after { /* the floor: hatched sediment */
+    content: ""; position: absolute; left: -10px; right: -10px; top: 100%; height: 16px; border-top: 2px solid var(--ct);
+    background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ct) 55%, transparent) 0 1px, transparent 1px 7px);
+  }
+  .snd__zone { position: absolute; left: 0; right: 0; top: calc(var(--y) * 100%); border-top: 1px dashed rgba(230,238,240,.22); }
+  .snd__zone em { position: absolute; right: 8px; top: calc(var(--m) * var(--h)); translate: 0 -50%; font-style: normal; font-size: 10px; letter-spacing: .1em; color: rgba(230,238,240,.78); }
+  .snd__ship { position: absolute; left: 50%; bottom: 100%; width: 54px; translate: -50% 1px; color: var(--pale); }
+  .snd__ship svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+  .snd__beam { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 1px dotted rgba(230,238,240,.4); }
+  .snd__down, .snd__up { position: absolute; left: 50%; width: 2px; margin-left: -1px; transition: opacity .6s; }
+  .snd__down { top: 0; height: calc(var(--pd, 0) * 100%); background: var(--lume); box-shadow: 0 0 8px var(--lume); }
+  .snd__up { bottom: 0; height: calc((1 - var(--pu, 1)) * 100%); background: var(--pale); box-shadow: 0 0 8px rgba(230,238,240,.6); }
+  .snd.is-up .snd__down { opacity: .25; }
+  .snd__dot { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--lume); box-shadow: 0 0 14px var(--lume); opacity: 0; transition: opacity .4s; }
+  .snd.is-on .snd__dot { opacity: 1; }
+  .snd.is-up .snd__dot { background: var(--pale); box-shadow: 0 0 14px var(--pale); }
+  .snd__floor { margin: 26px 0 0; text-align: center; color: var(--ct); letter-spacing: .1em; }
+
+  /* the floor's instruments, each read against its own scale */
+  .foot__inst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--pale-line); }
+  .fm { display: grid; gap: 10px; align-content: start; padding: 22px 0 26px; border-bottom: 1px solid var(--pale-line); }
+  .fm:nth-child(odd) { padding-right: 24px; border-right: 1px solid var(--pale-line); }
+  .fm:nth-child(even) { padding-left: 24px; }
+  .fm dt { display: flex; align-items: center; gap: 8px; letter-spacing: .1em; }
+  .fm dt svg { width: 14px; height: 14px; fill: none; stroke: var(--ct); stroke-width: 1.4; stroke-linecap: round; flex: none; }
+  .fm__val { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+  .fm__val b { font-family: var(--mono); font-weight: 600; letter-spacing: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1; color: var(--lab); }
+  .fm__val small { font-size: 12px; color: var(--pale-soft); }
+  .fm__bar { position: relative; height: 34px; margin-top: 24px; }
+  .fm__bar::before { /* the scale: dotted */ content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: 2px dotted rgba(230,238,240,.3); }
+  .fm__bar i { /* the reading: solid coral up to the value */ position: absolute; left: 0; top: 8px; height: 2px; width: calc(var(--v) * 100%); background: var(--ct); transition: width .8s var(--ease); }
+  .fm__bar i::after { content: ""; position: absolute; right: -5px; top: -10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--ct); }
+  .fm__bar span { position: absolute; top: 18px; font-size: 10px; opacity: .8; }
+  .fm__bar span:first-of-type { left: 0; }
+  .fm__bar span:last-of-type { right: 0; }
+  .fm__bar u { position: absolute; left: calc(var(--r) * 100%); top: 2px; height: 14px; border-left: 1px solid var(--pale); text-decoration: none; }
+  .fm__bar u::after { content: attr(data-l); position: absolute; bottom: calc(100% + 3px); left: 0; translate: -50% 0; white-space: nowrap; font-size: 10px; color: var(--pale); }
+  .fm__note { text-transform: none; letter-spacing: .02em; font-size: 12px; line-height: 1.55; color: var(--pale-soft); }
+
   .foot__wave {
     position: absolute; z-index: 1; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
     border: 1px solid var(--lume); pointer-events: none; animation: footWave 2.2s cubic-bezier(.2,.7,.3,1) forwards;
@@ -992,7 +1062,7 @@
   .foot__wave.echo { border-color: var(--pale); }
   @keyframes footWave { from { transform: scale(.3); opacity: .9; } to { transform: scale(var(--s, 30)); opacity: 0; } }
   .foot__word {
-    position: relative; margin: 64px 0 0; text-align: center; white-space: nowrap; pointer-events: none;
+    position: relative; margin: 72px 0 0; text-align: center; white-space: nowrap; pointer-events: none;
     font-family: var(--display); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0;
     font-size: clamp(64px, 17vw, 280px); line-height: .9; color: var(--pale);
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 25%, rgba(0,0,0,.08) 88%);
@@ -1003,15 +1073,39 @@
   footer.in .foot__word span { transform: none; opacity: 1; }
   footer.in .foot__word b { animation: letterBob 6s ease-in-out calc(var(--i) * -0.55s) infinite; }
   @keyframes letterBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.035em); } }
-  .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--pale-line); }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--pale-line); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  footer nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  footer nav a small { color: var(--ct); font-size: 10px; }
   footer a { position: relative; text-decoration: none; }
-  footer a::before {
-    content: ""; position: absolute; left: -12px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%;
-    background: var(--lume); opacity: 0; transform: scale(.2); transition: opacity .3s, transform .4s var(--ease);
-  }
   footer a:hover { color: var(--pale); }
-  footer a:hover::before { opacity: 1; transform: none; box-shadow: 0 0 8px var(--lume); }
+
+  @media (max-width: 1180px) {
+    .foot__grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 48px; }
+    .foot__inst { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .fm, .fm:nth-child(odd), .fm:nth-child(even) { padding: 22px 20px 26px; border-right: 1px solid var(--pale-line); }
+    .fm:first-child { padding-left: 0; }
+    .fm:last-child { padding-right: 0; border-right: 0; }
+  }
+  @media (max-width: 900px) {
+    .foot__inst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fm:nth-child(odd) { padding: 22px 20px 26px 0; border-right: 1px solid var(--pale-line); }
+    .fm:nth-child(even) { padding: 22px 0 26px 20px; border-right: 0; }
+  }
+  @media (max-width: 700px) {
+    footer { padding-top: 120px; }
+    .foot__grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .snd { --h: 320px; max-width: 360px; width: 100%; justify-self: center; }
+    .foot__cap span + span { display: none; }
+  }
+  @media (max-width: 480px) {
+    .fm:nth-child(odd) { padding: 18px 14px 20px 0; }
+    .fm:nth-child(even) { padding: 18px 0 20px 14px; }
+    .fm__val { flex-wrap: wrap; column-gap: 4px; }
+    .fm__val b { font-size: 21px; }
+    .fm__note { font-size: 11px; }
+    .snd__heads, .snd__chart { grid-template-columns: 58px 1fr 52px; }
+  }
 
   /* ================= legend sheet ================= */
   dialog.sheet {
@@ -1210,16 +1304,54 @@
 </main>
 
 <footer id="foot">
-  <div class="foot__top">
+  <p class="foot__cap"><span>The floor · readings at <b>10,935 m</b> · Challenger Deep</span><span class="foot__live">Instruments live</span></p>
+  <div class="foot__grid">
     <div class="foot__ping">
+      <p class="foot__kick">Echo sounding</p>
+      <h2>Ping the floor.</h2>
+      <p class="foot__lede">Ships measure the sea by timing an echo. Sound crosses seawater at about 1,500 m/s, so the depth is that speed times half the round trip.</p>
       <button class="foot__sonar" id="footPing" type="button"><i></i>Send a ping</button>
-      <p class="foot__log" id="footLog" aria-live="polite">Send a ping to the bottom of the Challenger Deep and time its echo, the way ships measure the depth of the sea.</p>
+      <p class="foot__log" id="footLog" aria-live="polite">Send a ping to the bottom of the Challenger Deep and time its echo.</p>
+      <p class="foot__sum" aria-label="Depth equals 1,500 metres per second times the echo time, divided by two"><span>depth</span><span>=</span><b>1,500 m/s</b><span>×</span><output id="footT">14.58</output><span>s ÷ 2</span><span class="foot__res">= <b>10,935 m</b> to the floor</span></p>
     </div>
+    <figure class="snd" id="footSnd" aria-label="Echo sounding of the water column, drawn to scale: depth in metres on the left, the time sound takes to get there on the right">
+      <p class="snd__heads" aria-hidden="true"><span>Depth m</span><span>Water column</span><span>Echo s</span></p>
+      <div class="snd__chart" aria-hidden="true">
+        <div class="snd__axis snd__axis--m"><span style="--y:0.0000">0</span><span style="--y:0.0914">1,000</span><span style="--y:0.3658">4,000</span><span style="--y:0.5487">6,000</span><span style="--y:1.0000">10,935</span></div>
+        <div class="snd__col">
+          <span class="snd__zone" style="--y:0.0183;--m:0.0366"><em>Twilight</em></span><span class="snd__zone" style="--y:0.0914;--m:0.1372"><em>Midnight</em></span><span class="snd__zone" style="--y:0.3658;--m:0.0914"><em>Abyss</em></span><span class="snd__zone" style="--y:0.5487;--m:0.2257"><em>Hadal</em></span>
+          <span class="snd__ship"><svg viewBox="0 0 54 22"><path d="M2 14h50l-6 7H9Z"/><path d="M14 14V8h18v6M20 8V3h6v5M36 14v-4h6v4"/></svg></span>
+          <span class="snd__beam"></span><span class="snd__down"></span><span class="snd__up"></span><span class="snd__dot"></span>
+        </div>
+        <div class="snd__axis snd__axis--s"><span style="--y:0.0000">0.00 s</span><span style="--y:0.0914">0.67 s</span><span style="--y:0.3658">2.67 s</span><span style="--y:0.5487">4.00 s</span><span style="--y:1.0000">7.29 s</span></div>
+      </div>
+      <figcaption class="snd__floor">▲ Floor · 10,935 m · 35,876 ft</figcaption>
+    </figure>
     <dl class="foot__inst" aria-label="Instruments on the trench floor">
-      <dt>Depth</dt><dd>10,935 m</dd>
-      <dt>Pressure</dt><dd id="footPres">1,086.4 bar</dd>
-      <dt>Water</dt><dd id="footTemp">1.21 °C</dd>
-      <dt>Archive time</dt><dd id="footTime">--:--:--</dd>
+      <div class="fm">
+        <dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M5 11.5l3 3 3-3M3 4h10"/></svg>Depth</dt>
+        <dd class="fm__val"><b>10,935</b><small>m</small></dd>
+        <dd class="fm__bar" aria-hidden="true" style="--v:0.9941"><i></i><u style="--r:0.3364" data-l="avg 3,700"></u><span>0</span><span>11,000</span></dd>
+        <dd class="fm__note">35,876 ft. Mount Everest would fit with 2 km of water to spare.</dd>
+      </div>
+      <div class="fm">
+        <dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.8"/><path d="M8 9l3-3M5 1.5h6"/></svg>Pressure</dt>
+        <dd class="fm__val"><b id="footPres">1,086.4</b><small>bar</small></dd>
+        <dd class="fm__bar" aria-hidden="true" id="footPresBar" style="--v:0.9876"><i></i><span>1</span><span>1,100</span></dd>
+        <dd class="fm__note">About 1,086 times the air pressure at the surface.</dd>
+      </div>
+      <div class="fm">
+        <dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0ZM8 6v5.5"/></svg>Water</dt>
+        <dd class="fm__val"><b id="footTemp">1.21</b><small>°C</small></dd>
+        <dd class="fm__bar" aria-hidden="true" id="footTempBar" style="--v:0.1003"><i></i><u style="--r:0.6875" data-l="surface 20"></u><span>−2</span><span>30</span></dd>
+        <dd class="fm__note">Just above freezing, all year round, in total darkness.</dd>
+      </div>
+      <div class="fm">
+        <dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.3V8l2.6 1.6"/></svg>Archive time</dt>
+        <dd class="fm__val"><b id="footTime">--:--:--</b><small>UTC−1</small></dd>
+        <dd class="fm__bar" aria-hidden="true" id="footTimeBar" style="--v:0"><i></i><u style="--r:.5" data-l="noon"></u><span>00</span><span>24 h</span></dd>
+        <dd class="fm__note">The archive keeps North Atlantic time.</dd>
+      </div>
     </dl>
   </div>
   <p class="foot__word" id="footWord" aria-hidden="true">Hadal House</p>
@@ -1228,8 +1360,8 @@
     <span>© 2026 Hadal House — a field guide to the deep. Illustrations are AI-generated with Kling.</span>
     <nav aria-label="Footer">
       <a href="#" data-manifesto>About this guide</a>
-      <a href="#giants">The giants</a>
-      <a href="#who">Deepest dives</a>
+      <a href="#giants"><small>0 m</small>The giants</a>
+      <a href="#who"><small>10,935 m</small>Deepest dives</a>
     </nav>
   </div>
 </footer>
@@ -2623,6 +2755,8 @@ if (!sceneOK) {
   const foot = document.getElementById("foot"), cv = document.getElementById("footSnow"), word = document.getElementById("footWord");
   const btn = document.getElementById("footPing"), log = document.getElementById("footLog");
   const presEl = document.getElementById("footPres"), tempEl = document.getElementById("footTemp"), timeEl = document.getElementById("footTime");
+  const presBar = document.getElementById("footPresBar"), tempBar = document.getElementById("footTempBar"), timeBar = document.getElementById("footTimeBar");
+  const snd = document.getElementById("footSnd"), tOut = document.getElementById("footT");
   let visible = false, running = false;
 
   word.innerHTML = [..."Hadal House"].map((ch, i) => `<span style="--i:${i}"><b>${ch === " " ? "&nbsp;" : ch}</b></span>`).join("");
@@ -2630,11 +2764,15 @@ if (!sceneOK) {
   // ---- instruments: the archive keeps North Atlantic time (UTC-1); pressure and water drift a little ----
   let pres = 1086.4, temp = 1.21;
   function readInstruments() {
-    timeEl.textContent = new Date(Date.now() - 3600e3).toISOString().slice(11, 19);
+    const now = new Date(Date.now() - 3600e3);
+    timeEl.textContent = now.toISOString().slice(11, 19);
+    timeBar.style.setProperty("--v", ((now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds()) / 86400).toFixed(4));
     pres = Math.min(1087.2, Math.max(1085.6, pres + (Math.random() - 0.5) * 0.2));
     temp = Math.min(1.35, Math.max(1.1, temp + (Math.random() - 0.5) * 0.02));
-    presEl.textContent = `${pres.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} bar`;
-    tempEl.textContent = `${temp.toFixed(2)} °C`;
+    presEl.textContent = pres.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    tempEl.textContent = temp.toFixed(2);
+    presBar.style.setProperty("--v", (pres / 1100).toFixed(4));
+    tempBar.style.setProperty("--v", ((temp + 2) / 32).toFixed(4));
   }
   readInstruments();
   setInterval(() => { if (visible) readInstruments(); }, 1000);
@@ -2771,20 +2909,27 @@ if (!sceneOK) {
   btn.addEventListener("click", () => {
     if (busy) return;
     busy = true; btn.disabled = true;
-    const r = btn.getBoundingClientRect(), f = foot.getBoundingClientRect();
-    const x = r.left - f.left + 19, y = r.top - f.top + r.height / 2;
+    const col = snd.querySelector(".snd__col").getBoundingClientRect(), f = foot.getBoundingClientRect();
+    const x = col.left - f.left + col.width / 2, y = col.top - f.top, yb = col.bottom - f.top;
     wave(x, y, ""); shock(x, y, 3); blip(0.06);
+    snd.classList.add("is-on"); snd.classList.remove("is-up");
+    const mark = (p, pd, pu) => { snd.style.setProperty("--p", p.toFixed(4)); snd.style.setProperty("--pd", pd.toFixed(4)); snd.style.setProperty("--pu", pu.toFixed(4)); };
     const t0 = performance.now();
     let atFloor = false;
     (function follow() {
       const t = (performance.now() - t0) / 1000;
+      tOut.textContent = Math.min(t, ONE_WAY * 2).toFixed(2);
       if (t < ONE_WAY) {
+        mark(t / ONE_WAY, t / ONE_WAY, 1);
         log.innerHTML = `Ping sent. The sound is going down at about 1,500 m/s: <b>${fmt(Math.round(t * SPEED))} m</b>…`;
       } else if (t < ONE_WAY * 2) {
-        if (!atFloor) { atFloor = true; wave(W / 2, floorY, "echo"); shock(W / 2, floorY, 2.4); }
+        if (!atFloor) { atFloor = true; snd.classList.add("is-up"); wave(x, yb, "echo"); shock(W / 2, floorY, 2.4); }
+        const up = 1 - (t - ONE_WAY) / ONE_WAY;
+        mark(up, 1, up);
         log.innerHTML = `It reached the floor at ${fmt(FLOOR)} m after ${ONE_WAY.toFixed(2)} s. The echo is on its way up: <b>${fmt(Math.max(0, Math.round(FLOOR - (t - ONE_WAY) * SPEED)))} m</b>…`;
       } else {
         blip(0.035);
+        snd.classList.remove("is-on", "is-up"); mark(0, 0, 1);
         const total = (ONE_WAY * 2).toFixed(2);
         log.innerHTML = `Echo heard after <b>${total} s</b>. Depth = 1,500 m/s × ${total} s ÷ 2 = ${fmt(FLOOR)} m. Ships' echo sounders measure the sea this way.`;
         busy = false; btn.disabled = false;
