@@ -453,58 +453,27 @@
   }
 
   /* ================= loader ================= */
-  /* an ascent: the loader starts in the trench at 10,935 m and surfaces as it loads,
-     so it ends on the same pale water the page opens on */
+  /* a Kling film fills the screen: a gold pocket watch sinking into the dark.
+     The readout counts the descent; a click skips it */
   .loader {
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
-    background: var(--hadal); color: var(--pale);
-    display: grid; place-items: center;
-    transition: opacity .7s var(--ease), visibility .7s;
+    background: #02070C center / cover no-repeat; color: var(--pale);
+    transition: opacity .8s var(--ease), visibility .8s;
     cursor: pointer;
-    --p: 0; --glow: 1; --rays: 0;
+    --p: 0;
   }
   .loader.done { opacity: 0; visibility: hidden; }
-  .loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .loader__rays {
-    position: absolute; left: -30%; right: -30%; top: -10%; height: 90%;
-    background: repeating-linear-gradient(102deg, transparent 0 46px, rgba(255,255,255,.16) 70px, transparent 110px, transparent 150px, rgba(255,255,255,.09) 175px, transparent 205px);
-    -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent);
-    opacity: var(--rays);
-    animation: sway 5s ease-in-out infinite alternate;
+  .loader__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .loader__veil { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 80% at 50% 50%, transparent 45%, rgba(2,7,12,.55)), linear-gradient(180deg, rgba(2,7,12,.6), transparent 26% 70%, rgba(2,7,12,.85)); }
+  .loader__word {
+    position: absolute; left: 0; right: 0; top: clamp(28px, 8vh, 80px); display: grid; justify-items: center; text-align: center;
+    font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1;
+    text-shadow: 0 2px 24px rgba(0,0,0,.6);
+    animation: wordIn 1.2s var(--ease) .2s both;
   }
-  @keyframes sway { from { transform: skewX(-6deg) translateX(-2%); } to { transform: skewX(6deg) translateX(2%); } }
-
-  /* the bathysphere rises on its cable; through its port, one creature and then another */
-  .sphere {
-    position: relative; display: grid; justify-items: center; text-align: center;
-    transform: translateY(calc((1 - var(--p)) * 12vh));
-  }
-  .sphere__rig { position: relative; width: 168px; height: 168px; transform-origin: 50% -50vh; animation: rigSway 6s ease-in-out infinite; }
-  @keyframes rigSway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
-  .sphere__cable { position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: currentColor; opacity: .45; }
-  .sphere__hull {
-    position: absolute; inset: 0; border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, #22313a, var(--ink) 62%);
-    border: 1px solid rgba(124,245,214, calc(.55 * var(--glow)));
-    box-shadow: 0 0 calc(70px * var(--glow)) rgba(124,245,214, calc(.25 * var(--glow))), inset 0 -16px 30px rgba(0,0,0,.55);
-  }
-  .sphere__hull::before {
-    content: ""; position: absolute; inset: 21px; border-radius: 50%;
-    background: repeating-conic-gradient(rgba(230,238,240,.6) 0 4deg, transparent 4deg 30deg);
-    -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 87% 97%, transparent 98%);
-    mask: radial-gradient(closest-side, transparent 86%, #000 87% 97%, transparent 98%);
-  }
-  .sphere__port { position: absolute; inset: 30px; border-radius: 50%; overflow: hidden; background: #050A12; box-shadow: 0 0 0 4px #1a252b, 0 0 0 5px rgba(230,238,240,.3); }
-  .sphere__port video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease); }
-  .sphere__port video.on.ready { opacity: 1; }
-  .sphere__glass { position: absolute; inset: 30px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.3), transparent 36%), radial-gradient(circle at 72% 80%, rgba(124,245,214,.12), transparent 40%); }
-  .sphere__ping { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--lume); opacity: 0; animation: spherePing 2.6s var(--ease) infinite; }
-  .sphere__ping + .sphere__ping { animation-delay: 1.3s; }
-  @keyframes spherePing { from { transform: scale(1); opacity: calc(.6 * var(--glow)); } to { transform: scale(2.4); opacity: 0; } }
-  .sphere__word { margin-top: 34px; display: grid; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 36px; line-height: 1; }
-  .sphere__word small { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
-  .sphere__seen { margin-top: 12px; min-height: 1.4em; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+  .loader__word small { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; margin-bottom: 10px; }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .loader__read {
     position: absolute; left: var(--pad); right: var(--pad); bottom: 28px;
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px;
@@ -517,16 +486,8 @@
   .loader__zone i.swap { animation: zoneIn .5s var(--ease); }
   @keyframes zoneIn { from { transform: translateY(110%); } to { transform: none; } }
   .loader__depth { text-align: right; }
-  .loader__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: currentColor; opacity: .5; }
-  .loader__ring {
-    position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px 0 0 -80px;
-    border-radius: 50%; border: 1px solid var(--ink); opacity: 0; pointer-events: none;
-  }
-  .loader.surfacing .loader__ring { animation: surface 1.1s var(--ease) both; }
-  .loader.surfacing .loader__ring + .loader__ring { animation-delay: .18s; }
-  @keyframes surface { from { transform: scale(.6); opacity: .45; } to { transform: scale(9); opacity: 0; } }
-  .loader.surfacing .sphere { transform: translateY(-60px); opacity: 0; transition: transform .8s var(--ease), opacity .6s var(--ease); }
-  .loader.surfacing .loader__read { opacity: 0; }
+  .loader__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: #E8C46A; opacity: .8; }
+  .loader.leaving .loader__word, .loader.leaving .loader__read { opacity: 0; transition: opacity .4s; }
   @media (max-width: 760px) {
     .loader__read { font-size: 10px; }
     .loader__read .count { font-size: 12px; }
@@ -852,7 +813,22 @@
   .card.in .lens svg.lens__lines .ring { stroke-dashoffset: 0; }
   .card--myth .lens svg.lens__lines { stroke: var(--coral-t); opacity: .9; }
   .card--myth .lens svg.lens__lines .ring { stroke-dasharray: 3 4; stroke-dashoffset: 0; }
-  .lens__dot { position: absolute; left: 2.5%; top: 76%; width: 18.333%; height: 22%; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  /* the gold bezel: a square film of the ring, cut to the ring itself so the photo shows through the middle */
+  .lens__frame {
+    position: absolute; left: 17.5%; top: 1%; width: 81.667%; height: 98%; pointer-events: none; z-index: 1;
+    background: url(creatures/frame/ring.jpg) center / cover no-repeat;
+    -webkit-mask: radial-gradient(closest-side, transparent 80.2%, #000 81.2% 95.5%, transparent 97.5%);
+    mask: radial-gradient(closest-side, transparent 80.2%, #000 81.2% 95.5%, transparent 97.5%);
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.25));
+    opacity: 0; transform: scale(.94); transition: opacity 1.1s var(--ease) calc(var(--d, 0s) + .25s), transform 1.4s var(--ease) calc(var(--d, 0s) + .25s);
+  }
+  .card.in .lens__frame { opacity: 1; transform: none; }
+  .lens__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lens__frame--dot { left: .083%; top: 73.1%; width: 23.167%; height: 27.8%; z-index: 2; }
+  .lens svg.lens__lines--gold { stroke: #C9A04A; stroke-width: 1.4; opacity: .95; }
+  .card--myth .lens svg.lens__lines--gold { stroke: #C9A04A; opacity: .95; }
+  body.deep .lens svg.lens__lines--gold { stroke: #E2BD63; }
+  .lens__dot { position: absolute; z-index: 3; left: 2.5%; top: 76%; width: 18.333%; height: 22%; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 70%, transparent); }
   .lens__dot svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .lens__dot svg .fill { fill: currentColor; stroke: none; }
   .lens__dot[data-s="common"] { color: var(--st-sighted); }
@@ -1183,7 +1159,7 @@
     .card .card__tile { clip-path: none; transform: none; transition: none; }
     .card::before { transform: none; transition: none; }
     .card .card__tile :is(img, video, canvas) { scale: 1; animation: none; transition: none; }
-    .sphere__rig, .sphere__ping, .logo__mark, .foot__sonar i::after, footer.in .foot__word b, .ticker .live::before, .ticker .live.ping::after, .ticker__line .caret, .ticker__line.in { animation: none; }
+    .logo__mark, .foot__sonar i::after, footer.in .foot__word b, .ticker .live::before, .ticker .live.ping::after, .ticker__line .caret, .ticker__line.in { animation: none; }
     .menu, body.menu-open .menu, .menu *, body.menu-open .menu * { transition: none !important; }
     body.menu-open .menu__ping, .mz__here::before { animation: none; }
   }
@@ -1191,23 +1167,16 @@
 </head>
 <body>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <canvas id="loaderSnow"></canvas>
-  <div class="loader__rays"></div>
-  <span class="loader__ring"></span><span class="loader__ring"></span>
-  <div class="sphere">
-    <div class="sphere__rig">
-      <span class="sphere__cable"></span>
-      <span class="sphere__ping"></span><span class="sphere__ping"></span>
-      <div class="sphere__hull"><div class="sphere__port" id="spherePort"></div><span class="sphere__glass"></span></div>
-    </div>
-    <p class="sphere__word"><small>A field guide to the deep</small>Hadal House</p>
-    <p class="sphere__seen" id="sphereSeen"></p>
-  </div>
+<div class="loader" id="loader" aria-hidden="true" style="background-image:url(depths/watch.jpg)">
+  <video class="loader__film" id="loaderFilm" muted playsinline autoplay preload="auto" poster="depths/watch.jpg">
+    <source src="depths/watch.webm" type="video/webm"><source src="depths/watch.mp4" type="video/mp4">
+  </video>
+  <div class="loader__veil"></div>
+  <p class="loader__word"><small>A field guide to the deep</small>Hadal House</p>
   <div class="loader__read">
-    <span class="loader__zone"><i id="ldZone">Hadal Trenches</i></span>
+    <span class="loader__zone"><i id="ldZone">Sunlight Zone</i></span>
     <span class="count" id="count">000%</span>
-    <span class="loader__depth" id="ldDepth">10,935 m</span>
+    <span class="loader__depth" id="ldDepth">0 m</span>
   </div>
   <span class="loader__bar"></span>
 </div>
@@ -1666,12 +1635,18 @@ const ICON = {
   inspired: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M12.6 3.4l-2.1 2.1M5.5 10.5l-2.1 2.1"/></svg>'
 };
 // the magnifier in a 120 x 100 box: a big circle at (70, 50) r 44 joined by its outer tangents to a small one at (14, 87) r 11
-const LENS = (() => {
-  const [x1, y1, r1, x2, y2, r2] = [70, 50, 44, 14, 87, 11];
+function tangents(x1, y1, r1, x2, y2, r2) {
   const d = Math.hypot(x2 - x1, y2 - y1), th = Math.atan2(y2 - y1, x2 - x1), al = Math.acos((r1 - r2) / d);
-  const seg = (a) => `<line x1="${(x1 + r1 * Math.cos(a)).toFixed(2)}" y1="${(y1 + r1 * Math.sin(a)).toFixed(2)}" x2="${(x2 + r2 * Math.cos(a)).toFixed(2)}" y2="${(y2 + r2 * Math.sin(a)).toFixed(2)}"/>`;
-  return `<svg class="lens__lines" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="${x1}" cy="${y1}" r="${r1}" pathLength="280" vector-effect="non-scaling-stroke"/><circle cx="${x2}" cy="${y2}" r="${r2}" vector-effect="non-scaling-stroke"/>${seg(th + al)}${seg(th - al)}</svg>`;
-})();
+  const seg = (a) => `<line x1="${(x1 + r1 * Math.cos(a)).toFixed(2)}" y1="${(y1 + r1 * Math.sin(a)).toFixed(2)}" x2="${(x2 + r2 * Math.cos(a)).toFixed(2)}" y2="${(y2 + r2 * Math.sin(a)).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
+  return seg(th + al) + seg(th - al);
+}
+// the menu keeps its drawn magnifier
+const LENS_MENU = `<svg class="lens__lines" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="70" cy="50" r="44" pathLength="280" vector-effect="non-scaling-stroke"/><circle cx="14" cy="87" r="11" vector-effect="non-scaling-stroke"/>${tangents(70, 50, 44, 14, 87, 11)}</svg>`;
+// the cards wear a gold watch-case bezel (a Kling film, a glint running round the engraving),
+// a small matching bezel round the status mark, and fine gold arms between the two
+const LENS = `<svg class="lens__lines lens__lines--gold" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">${tangents(70, 50, 46.6, 14, 87, 13)}</svg>`
+  + `<span class="lens__frame" aria-hidden="true"><video muted loop playsinline preload="none" poster="creatures/frame/ring.jpg" data-clip="creatures/frame/ring"></video></span>`
+  + `<span class="lens__frame lens__frame--dot" aria-hidden="true"></span>`;
 function lensHTML(c, zone, big) {
   const video = c.video ? `<video muted loop playsinline preload="none" data-clip="${clip(c.name)}" aria-hidden="true"></video>` : "";
   return `<span class="lens${big ? " lens--big" : ""}"><span class="card__tile"><img src="${photo(c.name)}" alt="" loading="lazy" decoding="async" data-sigil="${c.name}" data-zone="${zone.id}">${video}</span>${LENS}<span class="lens__dot" data-s="${c.kind}" title="${STATUS[c.kind]}">${STATUS_ICON[c.kind]}</span></span>`;
@@ -1774,7 +1749,7 @@ function menuBand(i, id, num, name, top, to, range, title, count, img, alt) {
         <span class="mz__count">${count}</span>
         <span class="mz__here">You are here · <output>0 m</output></span>
       </span>
-      <span class="lens mz__lens" aria-hidden="true"><span class="card__tile"><img src="${img}" alt="" loading="lazy" decoding="async"></span>${LENS}</span>
+      <span class="lens mz__lens" aria-hidden="true"><span class="card__tile"><img src="${img}" alt="" loading="lazy" decoding="async"></span>${LENS_MENU}</span>
     </a>
   </li>`;
 }
@@ -1819,7 +1794,7 @@ const clipIO = new IntersectionObserver((entries) => {
     else { if (!v.paused) v.pause(); v.style.display = "none"; }
   }
 }, { rootMargin: "200px 0px" });
-document.querySelectorAll(".card__tile").forEach((t) => { if (t.querySelector("video")) clipIO.observe(t); });
+document.querySelectorAll(".card__tile, .lens__frame").forEach((t) => { if (t.querySelector("video")) clipIO.observe(t); });
 
 document.querySelectorAll("img[data-sigil]").forEach((img) => {
   img.addEventListener("error", () => sigilFallback(img), { once: true });
@@ -2940,73 +2915,29 @@ if (!sceneOK) {
   });
 })();
 
-/* ======================= loader: an ascent from the trench ======================= */
-// short, honest (it waits for the page, up to a point) and skippable with a click
+/* ======================= loader: a gold watch sinks into the deep ======================= */
+// a Kling film; short, honest (it waits for the page, up to a point) and skippable with a click
 (function loader() {
   const el = document.getElementById("loader");
-  if (reduceMotion) { el.classList.add("done"); arrive(); return; }
+  const film = document.getElementById("loaderFilm");
+  if (reduceMotion) { el.classList.add("done"); film.removeAttribute("autoplay"); film.pause(); arrive(); setTimeout(() => el.remove(), 900); return; }
   const count = document.getElementById("count"), zoneEl = document.getElementById("ldZone"), depthEl = document.getElementById("ldDepth");
-  const MAX = 10935, DUR = 2800;
+  const MAX = 10935, DUR = 4200;
   const ZONES = [[6000, "Hadal Trenches"], [4000, "Abyss"], [1000, "Midnight Zone"], [200, "Twilight Zone"], [0, "Sunlight Zone"]];
-  const DEEP = [2, 3, 6], SURF = [238, 242, 240], PALE = [230, 238, 240], INK = [10, 17, 20];
+  const pr = film.play(); if (pr && pr.catch) pr.catch(() => {});
 
-  // through the porthole: one of the archive's creatures, then another as we rise
-  // the glowing siphonophore always looks in first; then one of the other giants
-  const WINDOWS = ["blue-whale", "whale-shark", "giant-squid", "sperm-whale", "giant-oarfish", "lions-mane"];
-  const picks = ["giant-siphonophore", WINDOWS[Math.floor(Math.random() * WINDOWS.length)]];
-  const port = document.getElementById("spherePort"), seen = document.getElementById("sphereSeen");
-  const portVids = picks.map((s) => {
-    const v = document.createElement("video");
-    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
-    v.dataset.name = Object.keys(byName).find((n) => slug(n) === s) || "";
-    for (const ext of ["webm", "mp4"]) {
-      const src = document.createElement("source");
-      src.src = `creatures/loader/${s}.${ext}`; src.type = `video/${ext}`;
-      v.appendChild(src);
-    }
-    v.addEventListener("loadeddata", () => v.classList.add("ready"));
-    port.appendChild(v);
-    return v;
-  });
-  let portOn = -1;
-  function showPort(i) {
-    if (i === portOn) return;
-    portOn = i;
-    portVids.forEach((v, j) => {
-      v.classList.toggle("on", j === i);
-      if (j === i) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
-    });
-    seen.textContent = `At the porthole · ${portVids[i].dataset.name}`;
-  }
-  showPort(0);
-
-  // marine snow falls past as we rise; a few bubbles rise with us; some specks glow in the deep
-  const cv = document.getElementById("loaderSnow"), ctx = cv.getContext("2d");
-  let W = 0, H = 0, dpr = 1;
-  function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
-  size(); addEventListener("resize", size);
-  const motes = Array.from({ length: 120 }, (_, i) => ({
-    x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.8, s: 0.4 + Math.random(),
-    lume: i % 9 === 0, bubble: i % 13 === 0, ph: Math.random() * 6.28
-  }));
-
-  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-  // piecewise curves over the ascent: [progress, value]
-  const DEPTHS = [[0, MAX], [0.3, 6000], [0.5, 4000], [0.7, 1000], [0.88, 200], [1, 0]];
-  const WATER = [[0, DEEP], [0.5, [5, 12, 20]], [0.72, [16, 44, 58]], [0.86, [96, 128, 138]], [1, SURF]];
-  function seg(curve, x) {
+  // the watch goes down through every band, however thin it is in metres
+  const DEPTHS = [[0, 0], [0.12, 200], [0.3, 1000], [0.5, 4000], [0.7, 6000], [1, MAX]];
+  function along(curve, x) {
     let i = 1; while (i < curve.length - 1 && x > curve[i][0]) i++;
     const [a, va] = curve[i - 1], [b, vb] = curve[i];
-    return [va, vb, Math.min(1, Math.max(0, (x - a) / (b - a)))];
+    return va + (vb - va) * Math.min(1, Math.max(0, (x - a) / (b - a)));
   }
-  const along = (curve, x) => { const [a, b, k] = seg(curve, x); return a + (b - a) * k; };
-  const along3 = (curve, x) => { const [a, b, k] = seg(curve, x); return mix(a, b, k); };
-  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   let loaded = document.readyState === "complete";
   addEventListener("load", () => { loaded = true; });
   const t0 = performance.now();
-  setTimeout(() => { loaded = true; }, 4500);
+  setTimeout(() => { loaded = true; }, 6000);
 
   let shown = 0, zoneNow = "", last = t0, finished = false, skipped = false;
   function step(now) {
@@ -3014,63 +2945,26 @@ if (!sceneOK) {
     const target = skipped ? 1 : Math.min((now - t0) / DUR, loaded ? 1 : 0.92);
     shown += (target - shown) * (1 - Math.exp(-dt * 9));
     if (target >= 1 && shown > 0.995) shown = 1;
-    const e = shown;
-    // every band gets its share of the ascent, however thin it is in metres
-    const depth = Math.round(along(DEPTHS, e));
-
-    // the water lightens as we come up: black, then blue, then the pale surface
-    el.style.background = `rgb(${along3(WATER, e)})`;
-    el.style.color = `rgb(${mix(PALE, INK, smooth(0.86, 0.94, e))})`;
+    const depth = Math.round(along(DEPTHS, shown));
     el.style.setProperty("--p", shown.toFixed(3));
-    el.style.setProperty("--glow", (1 - smooth(0.6, 0.88, e)).toFixed(3));
-    el.style.setProperty("--rays", (smooth(0.62, 0.8, e) * (1 - smooth(0.9, 1, e))).toFixed(3));
-
     count.textContent = String(Math.round(shown * 100)).padStart(3, "0") + "%";
     depthEl.textContent = `${depth.toLocaleString("en-US")} m`;
-    showPort(shown < 0.5 ? 0 : 1);
     const zone = ZONES.find(([top]) => depth >= top)[1];
     if (zone !== zoneNow) {
       zoneNow = zone; zoneEl.textContent = zone;
       zoneEl.classList.remove("swap"); void zoneEl.offsetWidth; zoneEl.classList.add("swap");
     }
-
-    ctx.clearRect(0, 0, W, H);
-    const fall = 0.05 + 0.22 * (1 - e) * (shown < 1 ? 1 : 0.3);
-    const fade = 1 - smooth(0.75, 0.97, e);
-    for (const m of motes) {
-      if (m.bubble) {
-        m.y -= dt * (0.12 + 0.1 * m.s);
-        m.x += Math.sin(now / 400 + m.ph) * 0.0006;
-        if (m.y < -0.05) { m.y = 1.05; m.x = 0.3 + Math.random() * 0.4; }
-        ctx.strokeStyle = `rgba(230,238,240,${0.35 * fade})`;
-        ctx.lineWidth = dpr;
-        ctx.beginPath(); ctx.arc(m.x * W, m.y * H, (m.r + 1.5) * 1.6 * dpr, 0, 6.283); ctx.stroke();
-        continue;
-      }
-      m.y += dt * fall * m.s;
-      m.x += Math.sin(now / 1400 + m.ph) * 0.00012;
-      if (m.y > 1.02) { m.y = -0.02; m.x = Math.random(); }
-      if (m.lume) {
-        const tw = 0.5 + 0.5 * Math.sin(now / 320 + m.ph);
-        ctx.fillStyle = `rgba(124,245,214,${0.85 * tw * (1 - smooth(0.35, 0.65, e))})`;
-        ctx.beginPath(); ctx.arc(m.x * W, m.y * H, (m.r + 0.6) * dpr, 0, 6.283); ctx.fill();
-      } else {
-        ctx.fillStyle = `rgba(230,238,240,${0.5 * fade})`;
-        ctx.fillRect(m.x * W, m.y * H, m.r * dpr, m.r * dpr);
-      }
-    }
-
     if (shown >= 1 && !finished) finish();
-    if (!el.classList.contains("done")) requestAnimationFrame(step);
+    if (!finished) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 
-  // break the surface: rings spread, the bathysphere rises out of view, the loader dissolves into the page
+  // the film dissolves into the page
   function finish() {
     finished = true;
-    el.classList.add("surfacing");
-    setTimeout(() => { el.classList.add("done"); arrive(); }, 650);
-    setTimeout(() => el.remove(), 1400);
+    el.classList.add("leaving");
+    setTimeout(() => { el.classList.add("done"); arrive(); }, 300);
+    setTimeout(() => { film.pause(); el.remove(); }, 1200);
   }
   el.addEventListener("click", () => { skipped = true; shown = 1; if (!finished) finish(); });
 })();
