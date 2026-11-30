@@ -6,7 +6,7 @@
 <title>Hadal House — A Field Guide to the Deep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap">
 <meta name="description" content="A field guide to the ocean, from the sunlit surface to the bottom of the Challenger Deep: real animals, the giants first, and the myths sailors told about them.">
 <style>
   :root {
@@ -34,10 +34,10 @@
 
     /* an academic set: Cormorant Garamond for display, EB Garamond for reading,
        IBM Plex Mono for the catalogue labels and instruments */
-    --display: "Cormorant Garamond", "EB Garamond", "Iowan Old Style", Georgia, serif;
-    --sans: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     --pad: clamp(16px, 3.2vw, 40px);
     --gut: clamp(22px, 7vw, 132px);   /* the page's side margin: wide, so the content has room to breathe */
@@ -51,8 +51,8 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 19px;
-    line-height: 1.55;
+    font-size: 17px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -513,28 +513,79 @@
   }
   .is-deep .kicker { color: var(--pale-soft); }
 
-  /* hero */
-  .hero { min-height: 100svh; align-content: center; padding-top: 180px; padding-bottom: 200px; }
-  .hero .kicker { grid-column: 1 / -1; margin-bottom: 40px; }
+  /* hero: the question on the left; on the right, a gold lens on the giants and the water column to scale */
+  .hero { min-height: 100svh; align-content: center; align-items: center; padding-top: 136px; padding-bottom: 112px; row-gap: 56px; }
+  .hero__copy { grid-column: 1 / span 7; }
+  .hero .kicker { margin-bottom: 28px; }
+  .hero .kicker span { margin-inline: .5em; }
   .hero h1 {
-    grid-column: 1 / span 11;
-    font-size: clamp(60px, 11.2vw, 214px);
-    line-height: .88;
+    font-size: clamp(54px, 7.6vw, 140px);
+    line-height: .9;
     letter-spacing: -0.02em;
     font-weight: 700;
     text-wrap: balance;
   }
   .hero h1 em { font-family: var(--display); font-weight: 500; font-style: italic; letter-spacing: 0; }
   .hero .lede {
-    grid-column: 1 / span 5;
-    margin-top: clamp(48px, 8vh, 96px);
-    display: grid; gap: 16px;
-    font-size: clamp(17px, 1.35vw, 20px);
+    margin-top: clamp(24px, 4vh, 40px);
+    font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6;
     color: var(--ink-soft);
-    max-width: 34em;
+    max-width: 36em;
   }
   .hero .lede strong { color: var(--ink); font-weight: 600; }
-  .hero .actions { grid-column: 1 / -1; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px 32px; }
+  .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+  .hero .actions button.button { background: none; border: 0; color: inherit; cursor: pointer; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 26px 0 28px; border-radius: 999px;
+    background: var(--ink); color: var(--pale); text-decoration: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    box-shadow: 0 1px 2px rgba(10,17,20,.2), 0 10px 24px -10px rgba(10,17,20,.45);
+    transition: background .2s, transform .2s var(--ease), box-shadow .2s;
+  }
+  .cta svg { width: 15px; height: 15px; fill: none; stroke: #E8C46A; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+  .cta:hover { background: #16252C; transform: translateY(-1px); box-shadow: 0 1px 2px rgba(10,17,20,.2), 0 14px 28px -10px rgba(10,17,20,.5); }
+  .cta:hover svg { transform: translateY(2px); }
+  .cta:active { transform: none; }
+  .cta:focus-visible { outline: 2px solid var(--coral-t); outline-offset: 3px; }
+  .hero__stats { margin-top: 40px; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; border-top: 1px dashed color-mix(in srgb, var(--coral) 70%, transparent); max-width: 560px; }
+  .hero__stats div { padding: 16px 32px 0 0; margin-right: 32px; border-right: 1px solid rgba(10,17,20,.12); }
+  .hero__stats div:last-child { border-right: 0; margin-right: 0; }
+  .hero__stats dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .hero__stats dd { margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .hero__stats small { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; margin-left: 6px; color: var(--ink-soft); }
+
+  .hero__dive { grid-column: 8 / -1; display: grid; gap: 28px; justify-items: stretch; }
+  .hero__fig { display: grid; justify-items: center; gap: 14px; }
+  .lens.lens--hero { --lw: min(100%, 400px); background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+  .hero__lens .lens__frame { opacity: 1; transform: none; transition: transform .6s var(--ease); }
+  .hero__lens .card__tile { overflow: hidden; }
+  .hero__lens .card__tile :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s var(--ease), transform 1.2s var(--ease); }
+  .hero__lens .card__tile video { opacity: 0; }
+  .hero__lens .card__tile video.playing { opacity: 1; }
+  .hero__lens.swap .card__tile :is(img, video) { opacity: 0; transform: scale(1.06); }
+  .hero__lens:hover .lens__frame:not(.lens__frame--dot) { transform: rotate(8deg); }
+  .hero__lens:focus-visible { outline: 2px solid var(--coral-t); outline-offset: 6px; border-radius: 12px; }
+  .hero__cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .hero__cap b { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); font-style: italic; }
+  .hero__cap em { font-style: normal; color: var(--coral-t); }
+
+  /* the five zones, each drawn to scale on 0 – 10,935 m */
+  .hero__zones { list-style: none; display: grid; border-top: 1px solid rgba(10,17,20,.14); }
+  .hero__zones a {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "n name range" "n bar bar"; align-items: center; gap: 6px 12px;
+    padding: 10px 4px; min-height: 44px; border-bottom: 1px solid rgba(10,17,20,.14); text-decoration: none; color: inherit;
+    transition: background .2s;
+  }
+  .hero__zones a:hover { background: rgba(10,17,20,.04); }
+  .hero__zones a:focus-visible { outline: 2px solid var(--coral-t); outline-offset: -2px; }
+  .hero__zones .n { grid-area: n; align-self: start; font-family: var(--mono); font-size: 11px; color: var(--coral-t); padding-top: 3px; }
+  .hero__zones .name { grid-area: name; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.1; }
+  .hero__zones .name small { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; color: var(--ink-soft); margin-left: 8px; }
+  .hero__zones .range { grid-area: range; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .hero__zones .bar { grid-area: bar; position: relative; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(10,17,20,.16) 0 1px, transparent 1px 10%) , rgba(10,17,20,.06); }
+  .hero__zones .bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); width: max(3px, calc(var(--b) * 100%)); border-radius: 3px; background: linear-gradient(90deg, var(--z1), var(--z2)); transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease) calc(.4s + var(--i) * .12s); }
+  .hero__dive.in .hero__zones .bar i { transform: none; }
+  .hero__zones a:hover .bar i { filter: brightness(1.15); }
 
   .button {
     position: relative; display: inline-flex; align-items: center; gap: 10px;
@@ -1123,15 +1174,30 @@
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .band-head h2 { grid-column: 1 / -1; }
     .band-head p { grid-column: 1 / span 9; }
-    .hero h1 { grid-column: 1 / span 11; }
-    .hero .lede { grid-column: 1 / span 8; }
+    .hero__copy { grid-column: 1 / span 7; }
     .who .body { grid-column: 1 / span 10; }
+  }
+  @media (max-width: 900px) {
+    .hero { padding-top: 120px; row-gap: 48px; }
+    .hero__copy, .hero__dive { grid-column: 1 / -1; }
+    .hero__dive { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding-top: 112px; padding-bottom: 96px; }
+    .hero__dive { grid-template-columns: 1fr; }
+    .lens.lens--hero { --lw: min(100%, 340px); }
+    .hero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hero__stats div { padding-right: 12px; margin-right: 12px; }
+    .hero__stats dt { font-size: 10px; letter-spacing: .1em; }
+    .hero__stats dd { font-size: 24px; }
+    .hero__stats small { display: block; margin: 4px 0 0; }
+    .cta { width: 100%; justify-content: center; }
   }
   @media (max-width: 760px) {
     body { font-size: 16px; }
     #scene { opacity: .6; }
     .cards { grid-template-columns: 1fr; }
-    .hero h1, .hero .lede, .who .body { grid-column: 1 / -1; }
+    .who .body { grid-column: 1 / -1; }
     .band-head p { grid-column: 1 / -1; }
     .who .teams { grid-template-columns: 1fr; }
     .hud__r { display: none; }
@@ -1163,6 +1229,80 @@
     .menu, body.menu-open .menu, .menu *, body.menu-open .menu * { transition: none !important; }
     body.menu-open .menu__ping, .mz__here::before { animation: none; }
   }
+
+  /* ================= the soft layer =================
+     a friendlier skin over the infographic: soft-cornered Fraunces for display, rounded Nunito for reading,
+     DM Mono for labels, and one radius scale for every box, chip and bar */
+  :root { --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px; }
+  h1, h2, h3, .card__name, .logo__word, .gate__depth, .gate__name, .sphere__word, .loader__word, .foot__word, .mz__name b, .hero__stats dd, .hero__zones .name, .hero__cap b {
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+  }
+  h1, h2 { font-weight: 600; letter-spacing: -0.025em; }
+  .hero h1 { font-weight: 600; line-height: .95; }
+  .hero h1 em, h2 em { font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 500; }
+  .card__name { font-weight: 600; letter-spacing: -0.01em; }
+  strong, b { font-weight: 700; }
+  .kicker, .button, .cta, .ticker, .totop { letter-spacing: .08em; }
+
+  /* chips and controls: pills */
+  .menu-btn { border-radius: var(--r-md); }
+  .ticker { border-radius: var(--r-pill); padding: 8px 16px; margin: -8px 0 0 -16px; }
+  .ticker__log { border-radius: var(--r-md); overflow: hidden; }
+  .totop, .totop small, .rail__marks a span { border-radius: var(--r-pill); }
+  .button {
+    padding: 0 18px; min-height: 44px; border-radius: var(--r-pill); overflow: visible;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+    transition: box-shadow .25s var(--ease), background .25s var(--ease);
+  }
+  .button::before, .button::after { display: none; }
+  .button:hover { box-shadow: inset 0 0 0 1px currentColor; background: color-mix(in srgb, currentColor 6%, transparent); }
+  .button:focus-visible { outline: 2px solid var(--coral-t); outline-offset: 3px; }
+  .card__more { margin-top: 12px; min-height: 40px; }
+  .card:hover .card__more { box-shadow: inset 0 0 0 1px currentColor; background: color-mix(in srgb, currentColor 6%, transparent); }
+  .hero .actions button.button { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+
+  /* boxes: soft corners */
+  dialog.sheet { border-radius: var(--r-lg); }
+  .sheet__art { overflow: hidden; }
+  .foot__sum { border-radius: var(--r-md); }
+  .snd__col { border-radius: var(--r-md) var(--r-md) 0 0; }
+  .hero__zones { border-top: 0; gap: 8px; }
+  .hero__zones a { border: 0; border-radius: var(--r-md); background: color-mix(in srgb, var(--ink) 4%, transparent); padding: 12px 16px; }
+  .hero__zones a:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .hero__zones a:focus-visible { outline-offset: 2px; }
+  .hero__stats { border-top: 0; gap: 10px; max-width: 600px; }
+  .hero__stats div { border: 0; margin: 0; padding: 14px 18px; border-radius: var(--r-md); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+  /* bars and scales: round caps */
+  .card__scale i, .card__scale i::before { border-radius: var(--r-pill); }
+  .card__scale i::after { border-radius: 2px; }
+  .hud__bar, .hud__bar::before, .hud__bar::after, .loader__bar { border-radius: var(--r-pill); }
+  .fm__bar i { border-radius: var(--r-pill); height: 4px; top: 7px; }
+  .snd__down, .snd__up { border-radius: var(--r-pill); }
+  .dive__lead { border-top-style: dotted; border-top-width: 3px; }
+
+  /* weights and sizes for Fraunces: it sets larger and darker than the old Garamond */
+  h1, h2, .band-head h2, .zonebar h2, .sheet__text h2, .sheet__manifesto h2, .after p { font-weight: 500; }
+  .hero h1 { font-size: clamp(48px, 6.6vw, 118px); font-weight: 500; letter-spacing: -0.03em; }
+  .band-head h2 { font-size: clamp(42px, 6.2vw, 108px); letter-spacing: -0.03em; }
+  .gate__depth { font-weight: 500; }
+  .zonebar__name, .mz__name b, .hero__stats dd, .hud__d, .hud__d b { font-weight: 600; }
+  .card__name { font-weight: 500; }
+  .logo__word { font-weight: 500; }
+  .dive__fact, .foot__lede, .mz__title { font-family: var(--sans); }
+  .dive__fact { font-size: 15.5px; line-height: 1.55; }
+  .totop em { border-radius: 50%; }
+  .sheet__art { margin: 14px; border-radius: var(--r-md); }
+  .sheet__in { align-items: start; }
+
+  /* footer instruments: soft tiles instead of ruled cells */
+  .foot__inst { gap: 12px; border-top: 0; }
+  .foot__inst .fm, .foot__inst .fm:nth-child(n) { padding: 20px 20px 22px; border: 0; border-radius: var(--r-md); background: rgba(230,238,240,.045); box-shadow: inset 0 0 0 1px rgba(230,238,240,.08); }
+  @media (max-width: 480px) { .foot__inst .fm, .foot__inst .fm:nth-child(n) { padding: 16px 14px 18px; } }
+  .band-head p.kicker { font-size: 13px; }
+  .key li .flag, .lens__dot { box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  @media (max-width: 760px) { .logo__word { font-size: 21px; } .logo__word small { display: none; } }
+  @media (max-width: 400px) { .logo__word { font-size: 19px; } }
 </style>
 </head>
 <body>
@@ -1237,13 +1377,30 @@
 
 <main id="top">
   <section class="grid12 hero is-surface" data-depth="0" data-state="pearl">
-    <p class="kicker rv">Hadal House · A field guide to the water column</p>
-    <h1 class="rv">What lives <em>below</em> the surface?</h1>
-    <div class="lede rv">
-      <p>The ocean is about 3,700 m deep on average, and its deepest point, the Challenger Deep, lies 10,935 m down. Each layer on the way has its own light, cold and pressure, and its own residents.</p>
-      <p>Scroll down through five zones to meet <strong>the giants first, then everyone else</strong>, and the myths sailors told about what they saw.</p>
+    <div class="hero__copy">
+      <p class="kicker rv">A field guide to the water column <span aria-hidden="true">·</span> 0 – 10,935 m</p>
+      <h1 class="rv">What lives <em>below</em> the surface?</h1>
+      <p class="lede rv">The ocean is 3,700 m deep on average and 10,935 m at its deepest. Each layer on the way down has its own light, cold and pressure, and its own residents: <strong>the giants first, then everyone else</strong>, and the myths sailors told about them.</p>
+      <div class="actions rv">
+        <a class="cta" href="#giants"><span>Meet the giants</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+        <button class="button" type="button" data-manifesto><span>About this guide</span> →</button>
+      </div>
+      <dl class="hero__stats rv">
+        <div><dt>Deepest point</dt><dd>10,935<small>m</small></dd></div>
+        <div><dt>Animals &amp; myths</dt><dd>39<small>entries</small></dd></div>
+        <div><dt>Pressure at the floor</dt><dd>1,086<small>bar</small></dd></div>
+      </dl>
     </div>
-    <div class="actions rv"><a class="button" href="#giants"><span>Meet the giants</span> ↓</a> <a class="button" href="#" data-manifesto><span>About this guide</span> →</a></div>
+    <aside class="hero__dive rv" aria-label="The five zones">
+      <figure class="hero__fig">
+        <button class="lens lens--hero hero__lens" type="button" id="heroLens" data-name="Giant siphonophore" aria-label="Giant siphonophore: read more">
+          <span class="card__tile"><img id="heroImg" src="creatures/giant-siphonophore.jpg" alt="" decoding="async"><video id="heroClip" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></span>
+          <span id="heroFrame"></span>
+        </button>
+        <figcaption class="hero__cap" aria-live="polite"><span>In the lens</span><b id="heroName">Giant siphonophore</b><em id="heroRange">~300 – 1,000 m</em></figcaption>
+      </figure>
+      <ol class="hero__zones" id="heroZones"></ol>
+    </aside>
   </section>
 
   <section class="grid12 band is-surface" id="giants" data-depth="0" data-state="pearl-rest">
@@ -1702,6 +1859,45 @@ function cardHTML(c, zone, giant) {
 }
 
 document.getElementById("giant-cards").innerHTML = LORE.giants.map((n) => cardHTML(byName[n], byName[n].zone, true)).join("");
+// the hero: a gold lens on the giants that have film, and the five zones drawn to scale
+(function hero() {
+  const ZONE_INK = { sunlight: ["#8CC7D9", "#3E8FB0"], twilight: ["#2F6E8C", "#1E4A61"], midnight: ["#1B3550", "#0E1C2E"], abyss: ["#132338", "#0A1220"], hadal: ["#F2766B", "#B4443A"] };
+  const FLOOR = 10935;
+  document.getElementById("heroZones").innerHTML = LORE.zones.map((z, i) => {
+    const bottom = i < LORE.zones.length - 1 ? LORE.zones[i + 1].top : FLOOR;
+    const [z1, z2] = ZONE_INK[z.id] || ["#3E8FB0", "#1E4A61"];
+    return `<li><a href="#${z.id}"><span class="n">${z.num}</span><span class="name">${z.name}<small>${z.creatures.length} entries</small></span><span class="range">${z.range}</span><span class="bar" aria-hidden="true"><i style="--a:${(z.top / FLOOR).toFixed(4)};--b:${((bottom - z.top) / FLOOR).toFixed(4)};--z1:${z1};--z2:${z2};--i:${i}"></i></span></a></li>`;
+  }).join("");
+  document.getElementById("heroFrame").outerHTML = LENS;
+
+  const lens = document.getElementById("heroLens"), img = document.getElementById("heroImg"), vid = document.getElementById("heroClip");
+  const nameEl = document.getElementById("heroName"), rangeEl = document.getElementById("heroRange");
+  const filmed = LORE.giants.map((n) => byName[n]).filter((c) => c && c.video);
+  let k = 0;
+  function show(c) {
+    img.src = photo(c.name);
+    lens.dataset.name = c.name; lens.setAttribute("aria-label", `${c.name}: read more`);
+    nameEl.textContent = c.name; rangeEl.textContent = c.range;
+    vid.classList.remove("playing");
+    if (reduceMotion) return;
+    vid.innerHTML = ["webm", "mp4"].map((ext) => `<source src="${clip(c.name)}.${ext}" type="video/${ext}">`).join("");
+    vid.load();
+    const p = vid.play(); if (p && p.catch) p.catch(() => {});
+  }
+  vid.addEventListener("playing", () => vid.classList.add("playing"));
+  show(filmed[0]);
+  if (!reduceMotion && filmed.length > 1) {
+    setInterval(() => {
+      if (document.hidden || lens.matches(":hover, :focus-visible") || lens.getBoundingClientRect().bottom < 0) return;
+      lens.classList.add("swap");
+      setTimeout(() => { k = (k + 1) % filmed.length; show(filmed[k]); lens.classList.remove("swap"); }, 700);
+    }, 7000);
+  }
+  // the bars fill when the column is on screen
+  const dive = document.querySelector(".hero__dive");
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { dive.classList.add("in"); io.disconnect(); } }).observe(dive);
+})();
+
 document.getElementById("statusKey").innerHTML = Object.keys(STATUS).map((st) => `<li>${flagHTML(st)}${STATUS[st]}</li>`).join("");
 
 // a gate: the screen-filling depth reading that opens a zone
@@ -1813,7 +2009,7 @@ document.getElementById("sheetClose").addEventListener("click", closeSheet);
 sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 
 document.addEventListener("click", (e) => {
-  const card = e.target.closest(".card, .ticker__hit");
+  const card = e.target.closest(".card, .ticker__hit, .hero__lens");
   if (card) {
     const c = byName[card.dataset.name];
     const myth = c.kind === "myth";
