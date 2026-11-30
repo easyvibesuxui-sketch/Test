@@ -2951,8 +2951,9 @@ if (!sceneOK) {
   const DEEP = [2, 3, 6], SURF = [238, 242, 240], PALE = [230, 238, 240], INK = [10, 17, 20];
 
   // through the porthole: one of the archive's creatures, then another as we rise
+  // the glowing siphonophore always looks in first; then one of the other giants
   const WINDOWS = ["blue-whale", "whale-shark", "giant-squid", "sperm-whale", "giant-oarfish", "lions-mane"];
-  const picks = WINDOWS.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+  const picks = ["giant-siphonophore", WINDOWS[Math.floor(Math.random() * WINDOWS.length)]];
   const port = document.getElementById("spherePort"), seen = document.getElementById("sphereSeen");
   const portVids = picks.map((s) => {
     const v = document.createElement("video");
